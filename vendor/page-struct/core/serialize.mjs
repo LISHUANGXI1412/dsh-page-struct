@@ -25,9 +25,11 @@ function regionRows(model) {
 
   for (const t of model.tables || []) {
     const merges = t.merges.length
-    const scale = `${t.rows} 行 × ${t.cols} 列` +
-      (t.headerLevels > 1 ? `（${t.headerLevels} 层表头` : '（') +
-      (merges ? `，${merges} 处合并）` : '）')
+    // 括号只在真有补充信息时出现：单层表头且无合并时不要留下空括号（也不要在仅合并时出现前导逗号）
+    const extras = []
+    if (t.headerLevels > 1) extras.push(`${t.headerLevels} 层表头`)
+    if (merges) extras.push(`${merges} 处合并`)
+    const scale = `${t.rows} 行 × ${t.cols} 列` + (extras.length ? `（${extras.join('，')}）` : '')
     rows.push({
       id: t.regionId,
       kind: 'table',
