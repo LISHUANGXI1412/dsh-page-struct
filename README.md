@@ -1,5 +1,7 @@
 # dsh-page-struct
 
+> 如果这个插件帮到了你，欢迎给仓库点个 Star ⭐：https://github.com/LISHUANGXI1412/dsh-page-struct
+
 **Read-only page structure for DSH, attached to the CUA browser.** Extract table coordinates, shadow-DOM fields, code blocks, and confidence labels — without screenshots or a full-page dump.
 
 > 只读的页面结构读取器：CUA 负责浏览器和登录，page-struct 只负责把页面读成结构。不做点击、输入或页面操作。
